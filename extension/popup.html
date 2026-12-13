@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TabCalm</title>
+  <style>
+    :root {
+      --bg: #FAFDFC;
+      --surface: #ECFDF5;
+      --navy: #0F172A;
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --slate: #64748B;
+      --border: rgba(100, 116, 139, 0.22);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 344px;
+      padding: 14px;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+    }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .brand { display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 15px; }
+    .brand span { color: var(--emerald); }
+    .brand img { width: 20px; height: 20px; border-radius: 5px; }
+    .top-right { display: flex; align-items: center; gap: 6px; }
+    .pill {
+      background: var(--surface); color: var(--emerald); font-size: 11px; font-weight: 700;
+      padding: 3px 9px; border-radius: 99px; border: 1px solid var(--border);
+    }
+    .breath-icon {
+      border: 1px solid var(--border); background: #fff; color: var(--navy);
+      border-radius: 8px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .breath-icon.urgent { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .muted { font-size: 11.5px; color: var(--slate); }
+    .status-text { font-weight: 700; font-size: 13.5px; margin-top: 2px; }
+    .load-num { font-size: 26px; font-weight: 800; color: var(--emerald); }
+    .load-num.high { color: var(--navy); }
+
+    /* Focus Shield Timer Bar */
+    .shield-bar {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 9px 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .shield-bar.active { border-color: var(--emerald); background: var(--surface); }
+    .shield-time { font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums; }
+    .shield-btn {
+      border: 0; border-radius: 8px; padding: 6px 11px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; background: var(--navy); color: #fff;
+    }
+    .shield-bar.active .shield-btn { background: var(--emerald); }
+
+    /* Action Buttons */
+    .btn {
+      width: 100%; border: 0; border-radius: 10px; padding: 10px;
+      font-weight: 700; font-size: 13px; cursor: pointer; margin-bottom: 8px;
+      transition: background 0.15s;
+    }
+    .btn-primary { background: var(--emerald); color: #fff; }
+    .btn-primary:hover { background: var(--emerald-dark); }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px; }
+    .btn-sub {
+      border: 1px solid var(--border); background: #fff; color: var(--navy);
+      border-radius: 9px; padding: 8px 6px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .btn-sub:hover { background: var(--surface); border-color: var(--emerald); color: var(--emerald); }
+    .btn-sub.blocked { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    /* Later Shelf */
+    .shelf-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .link-btn {
+      background: none; border: 0; color: var(--emerald); font-size: 11.5px; font-weight: 700;
+      cursor: pointer; text-decoration: underline;
+    }
+    .shelf { max-height: 124px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+    .item {
+      background: #fff; border: 1px solid var(--border); border-radius: 9px;
+      padding: 6px 9px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px;
+    }
+    .item span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mini {
+      border: 0; background: var(--surface); color: var(--emerald); font-weight: 700;
+      border-radius: 6px; padding: 4px 8px; cursor: pointer; font-size: 11px; flex: none;
+    }
+
+    /* Manage Blocked Sites Panel */
+    .sites-box {
+      background: #fff; border: 1.5px solid var(--emerald); border-radius: 12px;
+      padding: 10px 11px; margin-bottom: 10px;
+    }
+    .sites-box[hidden] { display: none; }
+    .sites-form { display: flex; gap: 6px; margin: 7px 0 8px; }
+    .sites-form input {
+      flex: 1; min-width: 0; padding: 6px 9px; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 12px; color: var(--navy); background: var(--bg);
+    }
+    .sites-form input:focus { outline: none; border-color: var(--emerald); }
+    .site-tags { display: flex; flex-wrap: wrap; gap: 5px; max-height: 92px; overflow-y: auto; }
+    .site-tag {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--surface); color: var(--navy); border: 1px solid var(--border);
+      border-radius: 99px; padding: 3px 8px; font-size: 11px; font-weight: 600;
+    }
+    .site-tag button {
+      border: 0; background: none; color: var(--slate); font-weight: 800;
+      cursor: pointer; font-size: 12px; line-height: 1;
+    }
+    .site-tag button:hover { color: #B91C1C; }
+
+    /* Daily Stats Footer */
+    .stats-foot {
+      border-top: 1px solid var(--border); padding-top: 8px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; color: var(--slate); font-weight: 600;
+    }
+    .stats-foot strong { color: var(--navy); }
+
+    /* 15-Second Reset Breath Overlay */
+    .breath-box {
+      background: var(--surface); border: 1.5px solid var(--emerald); border-radius: 14px;
+      padding: 18px 14px; text-align: center; margin-bottom: 10px;
+    }
+    .breath-box[hidden] { display: none; }
+    .circle {
+      width: 78px; height: 78px; border-radius: 50%; margin: 10px auto 12px;
+      background: rgba(5, 150, 105, 0.16); border: 3px solid var(--emerald);
+      display: grid; place-items: center; font-weight: 800; font-size: 13px; color: var(--navy);
+      transition: transform 4s ease-in-out;
+    }
+    .circle.expand { transform: scale(1.28); background: rgba(5, 150, 105, 0.28); }
+    .feedback {
+      font-size: 11.5px; color: var(--emerald); font-weight: 700; text-align: center;
+      min-height: 16px; margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand"><img src="icons/icon48.png" alt="" />Tab<span>Calm</span></div>
+    <div class="top-right">
+      <button class="breath-icon" id="breath-btn" type="button" title="15-second Reset Breath">Breath</button>
+      <span class="pill" id="tab-count">0 tabs</span>
+    </div>
+  </div>
+
+  <!-- 15-Second Reset Breath Panel -->
+  <div class="breath-box" id="breath-box" hidden>
+    <div style="font-weight:800;font-size:13.5px;">15-Second Calm Reset</div>
+    <div class="circle" id="breath-circle">Ready</div>
+    <div class="muted" id="breath-cue" style="margin-bottom:10px;">Follow the circle to reset focus.</div>
+    <button class="shield-btn" id="breath-close" type="button">Done</button>
+  </div>
+
+  <!-- Brain Load Card -->
+  <div class="card">
+    <div>
+      <div class="muted">Live Brain Load</div>
+      <div class="status-text" id="status-text">Checking…</div>
+    </div>
+    <div class="load-num" id="load-val">0%</div>
+  </div>
+
+  <!-- Auto-Shield Focus Timer -->
+  <div class="shield-bar" id="shield-bar">
+    <div>
+      <div class="shield-time" id="shield-time">25:00</div>
+      <div class="muted" id="shield-sub">Auto-parks distractions when ON</div>
+    </div>
+    <button class="shield-btn" id="shield-toggle" type="button">Start Shield</button>
+  </div>
+
+  <!-- Primary Actions -->
+  <button class="btn btn-primary" id="calm-btn" type="button">✨ Calm My Browser</button>
+  <div class="btn-row">
+    <button class="btn-sub" id="group-btn" type="button">Group Study Tabs</button>
+    <button class="btn-sub" id="sites-btn" type="button">Blocked Sites</button>
+  </div>
+
+  <!-- Custom Blocked Sites Manager -->
+  <div class="sites-box" id="sites-box" hidden>
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong style="font-size:12px;">Your Blocked Sites</strong>
+      <button class="link-btn" id="sites-close" type="button">Close</button>
+    </div>
+    <form class="sites-form" id="sites-form">
+      <input id="site-input" type="text" placeholder="Add site (e.g. netflix.com)" required />
+      <button class="shield-btn" type="submit">Add</button>
+    </form>
+    <div class="site-tags" id="site-tags"></div>
+  </div>
+
+  <div class="feedback" id="feedback"></div>
+
+  <!-- Later Shelf -->
+  <div class="shelf-head">
+    <div class="muted" style="font-weight:700;">Later Shelf (<span id="shelf-count">0</span>)</div>
+    <button class="link-btn" id="restore-all" type="button" hidden>Restore All</button>
+  </div>
+  <div class="shelf" id="shelf"></div>
+
+  <!-- Daily Stats Footer -->
+  <div class="stats-foot">
+    <span>Today: <strong id="stat-parked">0</strong> parked</span>
+    <span><strong id="stat-focus">0m</strong> calm focus</span>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

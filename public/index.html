@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TabCalm — Real-Time Focus &amp; Tab Shield</title>
+  <meta name="description" content="Automated browser focus shield that detects tab-switching overload in real time and parks distracting tabs onto a calm Later Shelf in one click." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Lexend:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ==================== PAGE 1: DASHBOARD (FRONT SCREEN) ==================== -->
+  <section id="view-dashboard" class="page dash-page">
+    <header class="dash-hero">
+      <div class="dash-badge">CHROME EXTENSION MANIFEST V3</div>
+      <h1>TabCalm — Real-Time Focus &amp; Tab Shield</h1>
+      <p class="dash-sub">
+        Automated browser focus shield that detects tab-switching overload in real time and parks distracting tabs onto a calm Later Shelf in one click.
+      </p>
+      <div class="dash-cta">
+        <button class="btn btn-coral btn-hero" data-nav="extension" type="button">Get Started →</button>
+      </div>
+    </header>
+
+    <div class="dash-body">
+      <div class="dash-container">
+        <h2 class="section-bar">Key Core Capabilities</h2>
+        <div class="cap-grid">
+          <article class="cap-card">
+            <h3>Live Brain Load Score</h3>
+            <p>Instant cognitive-load meter that tracks rapid tab-switching velocity and renders live focus load directly on your browser toolbar.</p>
+          </article>
+          <article class="cap-card">
+            <h3>1-Click Later Shelf</h3>
+            <p>Safely parks distracting tabs out of sight during study sessions and restores any single tab or all tabs in one click.</p>
+          </article>
+          <article class="cap-card">
+            <h3>100% Private &amp; Local</h3>
+            <p>Runs completely inside your Chrome browser with zero external tracking, zero accounts, and zero lost links.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <footer class="dash-footer">
+      TabCalm Student Focus &amp; Wellbeing Shield © 2026. All rights reserved.
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 2: CHROME EXTENSION STEPS ==================== -->
+  <section id="view-extension" class="page ext-page" hidden>
+    <header class="app-nav">
+      <a class="brand" href="#dashboard" data-nav="dashboard">
+        <span class="brand-dot" aria-hidden="true"></span>
+        Tab<span>Calm</span>
+      </a>
+      <div class="nav-right">
+        <button class="btn btn-outline btn-sm" data-nav="dashboard" type="button">← Back to Dashboard</button>
+        <button class="icon-btn" id="dyslexia-btn" aria-pressed="false" title="Toggle dyslexia-friendly font">Aa</button>
+      </div>
+    </header>
+
+    <div class="ext-shell">
+      <div class="dash-container">
+        <div class="ext-header">
+          <h2 class="section-bar">Installation &amp; Setup Guide</h2>
+          <a class="btn btn-coral" href="./TabCalm-v1.0.0.zip" download="TabCalm-v1.0.0.zip">
+            Download Extension Package (v1.0.0 ZIP)
+          </a>
+        </div>
+
+        <div class="ext-stack">
+          <div class="ext-row">
+            <span class="ext-num">1</span>
+            <div><strong>Download &amp; Extract</strong> — Click the download button above to get <code>TabCalm-v1.0.0.zip</code> and extract the folder to your computer.</div>
+          </div>
+          <div class="ext-row">
+            <span class="ext-num">2</span>
+            <div><strong>Open Chrome Extensions</strong> — Type <code>chrome://extensions/</code> into your Chrome address bar and press Enter.</div>
+          </div>
+          <div class="ext-row">
+            <span class="ext-num">3</span>
+            <div><strong>Enable Developer Mode &amp; Load</strong> — Turn on <code>Developer mode</code> (top-right), click <strong>Load unpacked</strong>, and select the extracted <code>TabCalm</code> folder.</div>
+          </div>
+          <div class="ext-row">
+            <span class="ext-num">4</span>
+            <div><strong>Pin &amp; Activate Focus Shield</strong> — Pin <strong>TabCalm</strong> to your Chrome toolbar, view your live Brain Load badge, and click <strong>Calm My Browser</strong> anytime distractions pile up.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="dash-footer">
+      TabCalm Student Focus &amp; Wellbeing Shield © 2026. All rights reserved.
+    </footer>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

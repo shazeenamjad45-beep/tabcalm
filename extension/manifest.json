@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "TabCalm — Real-Time Focus & Tab Shield",
+  "version": "1.0.0",
+  "description": "Detects tab-switching overload, auto-parks distracting tabs during focus sprints, groups study tabs, and tracks daily focus.",
+  "permissions": ["tabs", "tabGroups", "storage", "alarms"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TabCalm — Focus & Tab Shield",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  }
+}

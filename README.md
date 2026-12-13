@@ -53,5 +53,5 @@ We built and launched **TabCalm**, a privacy-first Chrome Extension (Manifest V3
 
 A fast, lightweight, and genuinely useful browser focus shield that helps students beat tab chaos, protect their attention, and avoid study burnout — running **100% privately inside Chrome** with zero external dependencies.
 
-🌐 **Visit our live web portal:** *(Paste your Vercel link here)*  
+🌐 **Visit our live web portal:** *https://tabcalm-public.vercel.app/#extension*  
 🏆 **Ryze Hacks 2026 Submission ID:** `RYZE-5VA393`
